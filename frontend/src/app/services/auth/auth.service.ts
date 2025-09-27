@@ -15,13 +15,13 @@ export class AuthService {
   register(data: RegisterModel): Observable<RegisterResponse> {
     return this.http.post<RegisterResponse>(this.registerUrl, data).pipe(
       catchError((err: HttpErrorResponse) => {
-        if (err.status >= 500 || err.status === 0) {
-          return of({
-            status: 'error',
-            message: 'Server Error',
-          } as RegisterResponse);
-        }
-        return of(err.error as RegisterResponse);
+        let message = 'Something went wrong. Please try again.';
+        const status = err.error.status ?? 'error';
+        if (err.error?.message) message = err.error.message;
+        return of({
+          status,
+          message,
+        } as RegisterResponse);
       })
     );
   }
@@ -30,13 +30,13 @@ export class AuthService {
   login(data: LoginModel): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(this.loginUrl, data).pipe(
       catchError((err: HttpErrorResponse) => {
-        if (err.status >= 500 || err.status === 0) {
-          return of({
-            status: 'error',
-            message: 'Server Error',
-          } as LoginResponse);
-        }
-        return of(err.error as LoginResponse);
+        let message = 'Something went wrong. Please try again.';
+        const status = err.error.status ?? 'error';
+        if (err.error?.message) message = err.error.message;
+        return of({
+          status,
+          message,
+        } as LoginResponse);
       })
     );
   }

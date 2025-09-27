@@ -38,6 +38,7 @@ export class LoginPage {
 
         this.errorMessage.set('');
       } else {
+        console.log(response);
         this.errorMessage.set(response.message);
       }
     });
