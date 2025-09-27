@@ -46,8 +46,6 @@ exports.login = catchAsync(async (req, res, next) => {
 
   const user = await User.findOne({ email });
 
-  console.log(user);
-
   if (!user || !(await user.correctPassword(password))) {
     return next(new AppError('Incorrect email or password', 401));
   }

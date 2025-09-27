@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { LoginModel, LoginResponse, RegisterModel, RegisterResponse } from '../../model/auth';
+import { handleErrorApi } from '../../utils/api.utils';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -13,31 +14,15 @@ export class AuthService {
 
   // Register request
   register(data: RegisterModel): Observable<RegisterResponse> {
-    return this.http.post<RegisterResponse>(this.registerUrl, data).pipe(
-      catchError((err: HttpErrorResponse) => {
-        let message = 'Something went wrong. Please try again.';
-        const status = err.error.status ?? 'error';
-        if (err.error?.message) message = err.error.message;
-        return of({
-          status,
-          message,
-        } as RegisterResponse);
-      })
-    );
+    return this.http
+      .post<RegisterResponse>(this.registerUrl, data)
+      .pipe(catchError((err) => handleErrorApi(err)));
   }
 
   // Login request
   login(data: LoginModel): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(this.loginUrl, data).pipe(
-      catchError((err: HttpErrorResponse) => {
-        let message = 'Something went wrong. Please try again.';
-        const status = err.error.status ?? 'error';
-        if (err.error?.message) message = err.error.message;
-        return of({
-          status,
-          message,
-        } as LoginResponse);
-      })
-    );
+    return this.http
+      .post<LoginResponse>(this.loginUrl, data)
+      .pipe(catchError((err) => handleErrorApi(err)));
   }
 }
